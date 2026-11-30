@@ -66,7 +66,7 @@ async function main() {
   // key file round trip, as the site will force it
   const keyA2 = b.keyFromFile(b.keyToFile(keyA));
   ok("keyfile round trip", b.toHex(keyA2.seed) === b.toHex(keyA.seed));
-  const deposit = 0.1 * LAMPORTS_PER_SOL;
+  const deposit = Number(process.env.E2E_A ?? 0.1) * LAMPORTS_PER_SOL;
   const open = await send(b.openIx({ payer: payer.publicKey, key: keyA, lamports: deposit, programId: PID }), "open A 0.1");
   const stA = await b.readVault(conn, A.address, PID);
   ok("vault A open + funded", stA.open && stA.lamports > deposit, `lamports=${stA.lamports}`);
@@ -122,7 +122,7 @@ async function main() {
     const asSplit: b.SignedSplit = {
       kind: "split", programId: PID.toBase58(), vault: signedA.vault, bump: signedA.bump, amount: "0",
       split: recipient.toBase58(), recipient: recipient.toBase58(), message: signedA.message,
-      signature: signedA.signature, steps: signedA.steps,
+      signature: signedA.signature, steps: 7140, // an attacker sets the max cu limit
     };
     const r = await simulate(b.splitIx({ signed: asSplit, payer: payer.publicKey, programId: PID }));
     ok("N4 close sig used as split fails", errName(r.err).includes("MissingRequiredSignature"), errName(r.err));
@@ -165,9 +165,9 @@ async function main() {
   const B = b.vaultAddress(keyB, PID);
   const keyC = b.generateKey(); // the new key for the remainder, backed up first in the ui
   const C = b.vaultAddress(keyC, PID);
-  const openB = await send(b.openIx({ payer: payer.publicKey, key: keyB, lamports: 0.05 * LAMPORTS_PER_SOL, programId: PID }), "open B 0.05");
+  const openB = await send(b.openIx({ payer: payer.publicKey, key: keyB, lamports: Number(process.env.E2E_B ?? 0.05) * LAMPORTS_PER_SOL, programId: PID }), "open B");
   const bLamports = (await b.readVault(conn, B.address, PID)).lamports;
-  const amount = 0.02 * LAMPORTS_PER_SOL;
+  const amount = Number(process.env.E2E_SPLIT ?? 0.02) * LAMPORTS_PER_SOL;
   const signedB = b.signSplit(keyB, { amount, split: splitTo, recipient: C.address }, PID);
   const splitIxs = b.splitIx({ signed: signedB, payer: payer.publicKey, programId: PID });
   // N7: amount above the balance (re-signed would be needed; here: tamper amount -> sig fails first)

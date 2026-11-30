@@ -42,7 +42,7 @@ fn main() {
         ));
     }
     println!(
-        "{{\"scheme\":\"bunker-wots-v1\",\"n\":{},\"chains\":{},\"sigLen\":{},\"programId\":\"{}\",\"cases\":[{}]}}",
+        "{{\"scheme\":\"lastkey-wots-v1\",\"n\":{},\"chains\":{},\"sigLen\":{},\"programId\":\"{}\",\"cases\":[{}]}}",
         N, CHAINS, SIG_LEN, hex(&program_id), cases.join(",")
     );
 }

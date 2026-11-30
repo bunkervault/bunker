@@ -9,6 +9,9 @@
 !/program/wots/
 !/program/vectors/
 !/program/REVIEW.md
+!/program/Cargo.toml
+!/program/Cargo.lock
+!/.github/
 !/vault-ts/
 target/
 node_modules/

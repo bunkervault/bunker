@@ -3,70 +3,70 @@
   "rpc": "https://api.devnet.solana.com",
   "runs": {
     "openA": {
-      "sig": "3Cfq3djJxZauvJhJ9672krNQ9EoJuhBti1958vrJBwW2esAUwTxJdzWFtU2tXTcgh4B4YinmmhmeZGaaaDG9P2PU",
-      "link": "https://solscan.io/tx/3Cfq3djJxZauvJhJ9672krNQ9EoJuhBti1958vrJBwW2esAUwTxJdzWFtU2tXTcgh4B4YinmmhmeZGaaaDG9P2PU?cluster=devnet",
-      "cu": 2492,
+      "sig": "4R9dKtCEhb3uDzE18GWeCq1BuNpMj7d9GUxcSsib6ZU1troqWc1FbEwEaRVhYUumX5At2QNdjLWuF4HGx6U25sp6",
+      "link": "https://solscan.io/tx/4R9dKtCEhb3uDzE18GWeCq1BuNpMj7d9GUxcSsib6ZU1troqWc1FbEwEaRVhYUumX5At2QNdjLWuF4HGx6U25sp6?cluster=devnet",
+      "cu": 2488,
       "size": 287,
       "err": null
     },
     "closeA": {
-      "sig": "SjoGySXjV2sXrL7YTPV7ntXACq5ZgpVtbncBGYoCjdfSHKCKdnvedGS4RikvrbCZ884GzrXtuEdEB2PWyCA6mTz",
-      "link": "https://solscan.io/tx/SjoGySXjV2sXrL7YTPV7ntXACq5ZgpVtbncBGYoCjdfSHKCKdnvedGS4RikvrbCZ884GzrXtuEdEB2PWyCA6mTz?cluster=devnet",
+      "sig": "5AySWWK7vjhMZHLfZVZRkMiGsQb8JSg72fNX7Gtvebr8cPymcp7h5VjD2TzeXF1T7UHbraiJHtzDzUovK3c4JT67",
+      "link": "https://solscan.io/tx/5AySWWK7vjhMZHLfZVZRkMiGsQb8JSg72fNX7Gtvebr8cPymcp7h5VjD2TzeXF1T7UHbraiJHtzDzUovK3c4JT67?cluster=devnet",
       "cu": 582244,
       "size": 1118,
       "err": null,
       "steps": 3825,
-      "recipientDelta": 100329600
+      "recipientDelta": 20329600
     },
     "openB": {
-      "sig": "2yjQ86UJKSd7SPxmUBnTvmo5yuZKkN8cJX6ypmZeEAw6WFMvUCCVrvz44zd8EXDbtQ7osNqBg4JcsseRnybVEo9",
-      "link": "https://solscan.io/tx/2yjQ86UJKSd7SPxmUBnTvmo5yuZKkN8cJX6ypmZeEAw6WFMvUCCVrvz44zd8EXDbtQ7osNqBg4JcsseRnybVEo9?cluster=devnet",
-      "cu": 2492,
+      "sig": "42GgC5vET9hcZhTN36qcPoyCUdyqmARMhh9FNSFSWsk9deGavWf1yfEXNnxDcEpUQzCQmhgXMog3WwGpvpPF7fJ5",
+      "link": "https://solscan.io/tx/42GgC5vET9hcZhTN36qcPoyCUdyqmARMhh9FNSFSWsk9deGavWf1yfEXNnxDcEpUQzCQmhgXMog3WwGpvpPF7fJ5?cluster=devnet",
+      "cu": 2488,
       "size": 287,
       "err": null
     },
     "splitB": {
-      "sig": "4xrfTjEnXnjV2qW5hqPSp58NEWA6G6oPQFc3JAP94Kd2oJWvcGv2hRmitNrfMP5Bh19kzx5xVBiA6NSUewb2LvFb",
-      "link": "https://solscan.io/tx/4xrfTjEnXnjV2qW5hqPSp58NEWA6G6oPQFc3JAP94Kd2oJWvcGv2hRmitNrfMP5Bh19kzx5xVBiA6NSUewb2LvFb?cluster=devnet",
-      "cu": 543877,
+      "sig": "2PuP9XKQcDkxjpxm8fP1WSfLDfAdE5paSjXkfbxi3d669ChW8uJb5M2Y2e4dJUobDZN3T6zGU7RUCZtMMe2rRuca",
+      "link": "https://solscan.io/tx/2PuP9XKQcDkxjpxm8fP1WSfLDfAdE5paSjXkfbxi3d669ChW8uJb5M2Y2e4dJUobDZN3T6zGU7RUCZtMMe2rRuca?cluster=devnet",
+      "cu": 659392,
       "size": 1159,
       "err": null,
-      "steps": 3570
+      "steps": 4335
     },
     "openC_prefunded": {
-      "sig": "5A4XsmLPBzdmoUNYGJMtFR9V1w7wBcywy5uY3fQqx7AhSwBZJCJvwPPE33S1sU5adUk5YGJCmnGPsccG9qzTiwNB",
-      "link": "https://solscan.io/tx/5A4XsmLPBzdmoUNYGJMtFR9V1w7wBcywy5uY3fQqx7AhSwBZJCJvwPPE33S1sU5adUk5YGJCmnGPsccG9qzTiwNB?cluster=devnet",
-      "cu": 2004,
+      "sig": "35Uca5U8EmJ814BQk2QgTQYDjW91LikpVFEUqB3Cf69iEpfca6aNwUPtNhAKuVNG1KvgH52eK1ZK8Gzm85dCXwgw",
+      "link": "https://solscan.io/tx/35Uca5U8EmJ814BQk2QgTQYDjW91LikpVFEUqB3Cf69iEpfca6aNwUPtNhAKuVNG1KvgH52eK1ZK8Gzm85dCXwgw?cluster=devnet",
+      "cu": 2000,
       "size": 270,
       "err": null
     },
     "closeC": {
-      "sig": "45C6kN918aLVzbak8rGvawBRqcSj3ebVemP2setnqeULCSLRfc2K2NskcrBEzMXvWHXkG626RXirUw1gvPpYQp39",
-      "link": "https://solscan.io/tx/45C6kN918aLVzbak8rGvawBRqcSj3ebVemP2setnqeULCSLRfc2K2NskcrBEzMXvWHXkG626RXirUw1gvPpYQp39?cluster=devnet",
-      "cu": 582244,
+      "sig": "2AB33sdu3ALzcdGMLyyr4j249P17u5TV6zZjkdm5Fa2Yee6rNE4xkRhw1LG8xrw5p9Sw7K4V3iVRKy2nrTyMHu5H",
+      "link": "https://solscan.io/tx/2AB33sdu3ALzcdGMLyyr4j249P17u5TV6zZjkdm5Fa2Yee6rNE4xkRhw1LG8xrw5p9Sw7K4V3iVRKy2nrTyMHu5H?cluster=devnet",
+      "cu": 505234,
       "size": 1118,
       "err": null,
-      "steps": 3825
+      "steps": 3315
     },
     "griefD": {
       "grief": {
-        "sig": "664iEVWCpChvJYs89u8PQCSeWtX5kVFFABb46ggamsg3XymbPqDBAdgYqzJFFeZENn447UokqCyo4RguS7X9cp8S",
-        "link": "https://solscan.io/tx/664iEVWCpChvJYs89u8PQCSeWtX5kVFFABb46ggamsg3XymbPqDBAdgYqzJFFeZENn447UokqCyo4RguS7X9cp8S?cluster=devnet",
+        "sig": "35QGuzWSarWioasLkXPKt1JyRmuGMf6q4eKjzk9WQ6uVAWMR5QrPiKBCwmMQdNWF2y957SSZqi23PwzfJuVnGQae",
+        "link": "https://solscan.io/tx/35QGuzWSarWioasLkXPKt1JyRmuGMf6q4eKjzk9WQ6uVAWMR5QrPiKBCwmMQdNWF2y957SSZqi23PwzfJuVnGQae?cluster=devnet",
         "cu": 150,
         "size": 215,
         "err": null
       },
       "openD": {
-        "sig": "4ffgZVxostBDoHQDP6dNFtH4r7o5Ukt5JevP44vz1TNcFbgaMsAaQfGshqzgrSCwMucsxjrJ1gDnvneXRRqfpnus",
-        "link": "https://solscan.io/tx/4ffgZVxostBDoHQDP6dNFtH4r7o5Ukt5JevP44vz1TNcFbgaMsAaQfGshqzgrSCwMucsxjrJ1gDnvneXRRqfpnus?cluster=devnet",
-        "cu": 2154,
+        "sig": "2yHU9sSUTF37WJiLoqVfuiVyvygS8qQTUVQC37aK5iAxoyTbLWxS5fY8Jju4CvREUWxrXoS1EcQVcRyS2BaKZwfF",
+        "link": "https://solscan.io/tx/2yHU9sSUTF37WJiLoqVfuiVyvygS8qQTUVQC37aK5iAxoyTbLWxS5fY8Jju4CvREUWxrXoS1EcQVcRyS2BaKZwfF?cluster=devnet",
+        "cu": 2150,
         "size": 287,
         "err": null
       },
       "closeD": {
-        "sig": "2R2Lv1zAhXRRRPXo6ADUuDGwpFG1zvwTcnjuZfPuaxwDCJ58LqjfgGCvykt3LCUvwfnX8EojwVDyiwvuZcz7queS",
-        "link": "https://solscan.io/tx/2R2Lv1zAhXRRRPXo6ADUuDGwpFG1zvwTcnjuZfPuaxwDCJ58LqjfgGCvykt3LCUvwfnX8EojwVDyiwvuZcz7queS?cluster=devnet",
-        "cu": 466729,
+        "sig": "5unRJvm9y3cEYSKvTRYdjYUNaa8ZaBTVxVLe3JJgJQXCytRQhb2GTW1r3HDCzisvuyQGJgLkAdp8i4SFDCYz9j6F",
+        "link": "https://solscan.io/tx/5unRJvm9y3cEYSKvTRYdjYUNaa8ZaBTVxVLe3JJgJQXCytRQhb2GTW1r3HDCzisvuyQGJgLkAdp8i4SFDCYz9j6F?cluster=devnet",
+        "cu": 582244,
         "size": 1086,
         "err": null
       }
@@ -74,8 +74,8 @@
   },
   "negatives": {
     "N1_onchain": {
-      "sig": "3fihYTEpjmM8edC4MvEo3wHpvWezsJ5dw2TEskV1TrfrbrFpKJJiMs3Hd1KQueWUFqx9yjArw7ih34NiVA1f7TDW",
-      "link": "https://solscan.io/tx/3fihYTEpjmM8edC4MvEo3wHpvWezsJ5dw2TEskV1TrfrbrFpKJJiMs3Hd1KQueWUFqx9yjArw7ih34NiVA1f7TDW?cluster=devnet",
+      "sig": "38RpCDmKKa5ygdc17hnaHRjQGXAsyazKMBYWrGeBKGm6G4mKnHGCBZibyezcPkLiT8nbxYTtajF3uzSxyTUYVaCw",
+      "link": "https://solscan.io/tx/38RpCDmKKa5ygdc17hnaHRjQGXAsyazKMBYWrGeBKGm6G4mKnHGCBZibyezcPkLiT8nbxYTtajF3uzSxyTUYVaCw?cluster=devnet",
       "err": {
         "InstructionError": [
           1,
@@ -96,7 +96,7 @@
   "measurements": {
     "listVaultsAfterOpen": {
       "count": 1,
-      "totalLamports": 100329600
+      "totalLamports": 20329600
     },
     "closeTxBytes": 1118,
     "closeTxBytesWithPriceIx": 1130,
@@ -108,25 +108,25 @@
         "cu": 582244
       },
       {
+        "steps": 3315,
+        "cu": 505234
+      },
+      {
+        "steps": 2805,
+        "cu": 428224
+      },
+      {
         "steps": 3825,
         "cu": 582244
       },
       {
-        "steps": 3570,
-        "cu": 543739
-      },
-      {
-        "steps": 3315,
-        "cu": 505234
-      },
-      {
-        "steps": 3315,
-        "cu": 505234
+        "steps": 4080,
+        "cu": 620749
       }
     ],
     "splitCU": {
-      "steps": 3570,
-      "cu": 543877
+      "steps": 4335,
+      "cu": 659392
     },
     "cuPerStepFit": {
       "perStep": 151,

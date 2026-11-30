@@ -30,9 +30,9 @@ pub const SIG_LEN: usize = CHAINS * N;
 /// Chain length (steps from secret to public end).
 pub const CHAIN_LEN: usize = 256;
 
-pub const CLOSE_TAG: &[u8] = b"bunker:close:v1";
-pub const SPLIT_TAG: &[u8] = b"bunker:split:v1";
-pub const SECRET_TAG: &[u8] = b"bunker:sk:v1";
+pub const CLOSE_TAG: &[u8] = b"lastkey:close:v1";
+pub const SPLIT_TAG: &[u8] = b"lastkey:split:v1";
+pub const SECRET_TAG: &[u8] = b"lastkey:sk:v1";
 
 #[inline(always)]
 fn step(x: &[u8; N]) -> [u8; N] {

@@ -18,10 +18,10 @@ export const CHAINS = 30; // 28 message digits + 2 checksum digits
 export const SIG_LEN = CHAINS * N; // 840
 export const CHAIN_LEN = 256;
 const enc = new TextEncoder();
-const CLOSE_TAG = enc.encode("bunker:close:v1");
-const SPLIT_TAG = enc.encode("bunker:split:v1");
-const SECRET_TAG = enc.encode("bunker:sk:v1");
-const KEYFILE_TAG = enc.encode("bunker:keyfile:v1");
+const CLOSE_TAG = enc.encode("lastkey:close:v1");
+const SPLIT_TAG = enc.encode("lastkey:split:v1");
+const SECRET_TAG = enc.encode("lastkey:sk:v1");
+const KEYFILE_TAG = enc.encode("lastkey:keyfile:v1");
 
 export const IX_OPEN = 0;
 export const IX_SPLIT = 1;
@@ -156,7 +156,7 @@ export function keyToFile(key: VaultKey): string {
     {
       format: KEYFILE_FORMAT,
       version: KEYFILE_VERSION,
-      scheme: "bunker-wots-v1",
+      scheme: "lastkey-wots-v1",
       seed: toHex(key.seed),
       pubkeyHash: toHex(key.pubkeyHash),
       check: keyfileCheck(key.seed, key.pubkeyHash),
@@ -178,7 +178,7 @@ export function keyFromFile(text: string): VaultKey {
   }
   if (j?.format !== KEYFILE_FORMAT) throw new Error("not a bunker key file");
   if (j.version !== KEYFILE_VERSION) throw new Error(`unsupported key file version ${j.version}`);
-  if (j.scheme !== "bunker-wots-v1") throw new Error("unsupported scheme");
+  if (j.scheme !== "lastkey-wots-v1") throw new Error("unsupported scheme");
   if (typeof j.seed !== "string" || j.seed.length !== 64) throw new Error("bad seed");
   const seed = fromHex(j.seed);
   const pubkeyHash = fromHex(String(j.pubkeyHash));
