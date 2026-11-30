@@ -6,7 +6,7 @@ import { chromium } from "playwright";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { Keypair } from "@solana/web3.js";
+import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { ed25519 } from "@noble/curves/ed25519.js";
 
 const cluster = process.argv[2] === "devnet" ? "devnet" : "mainnet";
@@ -43,7 +43,7 @@ await page.addInitScript((pk) => {
 const q = cluster === "devnet" ? "?cluster=devnet" : "";
 await page.goto(`${base}/app/${q}#open`);
 await page.click("#mk-go");
-const vault = await page.$eval("#mk-out a", (a) => a.textContent);
+const vault = await page.$eval("#mk-out a", (a) => a.href.split("/account/")[1].split("?")[0]);
 const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#bk-dl")]);
 const keyPath = join(dir, "key.json");
 await dl.saveAs(keyPath);
@@ -54,6 +54,12 @@ await page.click("#lk-go");
 await page.waitForFunction(() => document.querySelector("#lk-out a") || document.querySelector("#s-lock .note.bad"), null, { timeout: 120000 });
 const openTx = await page.$eval("#lk-out a", (a) => a.href).catch(async () => { throw new Error("open failed: " + (await page.textContent("#s-lock .note"))); });
 
+// gate: the vault must belong to the program before we try to withdraw
+if (process.env.RPC) {
+  const info = await new Connection(process.env.RPC, "confirmed").getAccountInfo(new PublicKey(vault));
+  if (!info || info.owner.toBase58() !== PID) throw new Error(`vault owner is ${info?.owner.toBase58()}, not the program: stop`);
+  console.log("owner check ok", vault, info.lamports);
+}
 await page.goto(`${base}/app/${q}#withdraw`);
 await page.setInputFiles("#wd-drop input", keyPath);
 await page.waitForSelector("#w-go.open", { timeout: 30000 });

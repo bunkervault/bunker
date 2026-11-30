@@ -311,8 +311,8 @@ export function signedFromJson(text: string): SignedClose | SignedSplit {
 }
 
 // Measured on devnet (see REVIEW.md): CU = base + perStep * steps. Margin included.
-export const CU_BASE = 10_000;
-export const CU_PER_STEP = 160; // measured ~151 (fit over 5 closes), base ~4.7k; worst case 7140 steps ~1.08M
+export const CU_BASE = 20_000;
+export const CU_PER_STEP = 185; // measured ~151/step (devnet fit + mainnet canary 620,752 cu at 4,080 steps); 185 is headroom, worst case 7140 steps -> 1.34M of 1.4M
 export function computeUnitsFor(steps: number): number {
   return Math.min(1_400_000, CU_BASE + steps * CU_PER_STEP);
 }
