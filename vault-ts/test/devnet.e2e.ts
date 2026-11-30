@@ -84,7 +84,7 @@ async function main() {
 
   // negatives on the live vault A (simulation, program errors asserted)
   // N1: same signature, different recipient
-  const n1 = b.closeIx({ signed: { ...signedA, recipient: splitTo.toBase58() }, payer: payer.publicKey, programId: PID });
+  const n1 = b.closeIx({ signed: { ...signedA, recipient: splitTo.toBase58(), steps: 7140 }, payer: payer.publicKey, programId: PID });
   const r1 = await simulate(n1);
   ok("N1 same sig, other recipient fails", errName(r1.err).includes("MissingRequiredSignature"), errName(r1.err));
   // also land it on chain as a failed tx for the record
@@ -172,7 +172,7 @@ async function main() {
   const splitIxs = b.splitIx({ signed: signedB, payer: payer.publicKey, programId: PID });
   // N7: amount above the balance (re-signed would be needed; here: tamper amount -> sig fails first)
   {
-    const r = await simulate(b.splitIx({ signed: { ...signedB, amount: String(amount + 1) }, payer: payer.publicKey, programId: PID }));
+    const r = await simulate(b.splitIx({ signed: { ...signedB, amount: String(amount + 1), steps: 7140 }, payer: payer.publicKey, programId: PID }));
     ok("N7 tampered split amount fails", errName(r.err).includes("MissingRequiredSignature"), errName(r.err));
     results.negatives.N7_tamperedAmount = errName(r.err);
   }
