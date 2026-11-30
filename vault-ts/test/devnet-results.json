@@ -1,0 +1,142 @@
+{
+  "programId": "AMN9DCn1kp7dPF27XExvhpvZocRGtMELgXVxdbgicrSS",
+  "rpc": "https://api.devnet.solana.com",
+  "runs": {
+    "openA": {
+      "sig": "3Cfq3djJxZauvJhJ9672krNQ9EoJuhBti1958vrJBwW2esAUwTxJdzWFtU2tXTcgh4B4YinmmhmeZGaaaDG9P2PU",
+      "link": "https://solscan.io/tx/3Cfq3djJxZauvJhJ9672krNQ9EoJuhBti1958vrJBwW2esAUwTxJdzWFtU2tXTcgh4B4YinmmhmeZGaaaDG9P2PU?cluster=devnet",
+      "cu": 2492,
+      "size": 287,
+      "err": null
+    },
+    "closeA": {
+      "sig": "SjoGySXjV2sXrL7YTPV7ntXACq5ZgpVtbncBGYoCjdfSHKCKdnvedGS4RikvrbCZ884GzrXtuEdEB2PWyCA6mTz",
+      "link": "https://solscan.io/tx/SjoGySXjV2sXrL7YTPV7ntXACq5ZgpVtbncBGYoCjdfSHKCKdnvedGS4RikvrbCZ884GzrXtuEdEB2PWyCA6mTz?cluster=devnet",
+      "cu": 582244,
+      "size": 1118,
+      "err": null,
+      "steps": 3825,
+      "recipientDelta": 100329600
+    },
+    "openB": {
+      "sig": "2yjQ86UJKSd7SPxmUBnTvmo5yuZKkN8cJX6ypmZeEAw6WFMvUCCVrvz44zd8EXDbtQ7osNqBg4JcsseRnybVEo9",
+      "link": "https://solscan.io/tx/2yjQ86UJKSd7SPxmUBnTvmo5yuZKkN8cJX6ypmZeEAw6WFMvUCCVrvz44zd8EXDbtQ7osNqBg4JcsseRnybVEo9?cluster=devnet",
+      "cu": 2492,
+      "size": 287,
+      "err": null
+    },
+    "splitB": {
+      "sig": "4xrfTjEnXnjV2qW5hqPSp58NEWA6G6oPQFc3JAP94Kd2oJWvcGv2hRmitNrfMP5Bh19kzx5xVBiA6NSUewb2LvFb",
+      "link": "https://solscan.io/tx/4xrfTjEnXnjV2qW5hqPSp58NEWA6G6oPQFc3JAP94Kd2oJWvcGv2hRmitNrfMP5Bh19kzx5xVBiA6NSUewb2LvFb?cluster=devnet",
+      "cu": 543877,
+      "size": 1159,
+      "err": null,
+      "steps": 3570
+    },
+    "openC_prefunded": {
+      "sig": "5A4XsmLPBzdmoUNYGJMtFR9V1w7wBcywy5uY3fQqx7AhSwBZJCJvwPPE33S1sU5adUk5YGJCmnGPsccG9qzTiwNB",
+      "link": "https://solscan.io/tx/5A4XsmLPBzdmoUNYGJMtFR9V1w7wBcywy5uY3fQqx7AhSwBZJCJvwPPE33S1sU5adUk5YGJCmnGPsccG9qzTiwNB?cluster=devnet",
+      "cu": 2004,
+      "size": 270,
+      "err": null
+    },
+    "closeC": {
+      "sig": "45C6kN918aLVzbak8rGvawBRqcSj3ebVemP2setnqeULCSLRfc2K2NskcrBEzMXvWHXkG626RXirUw1gvPpYQp39",
+      "link": "https://solscan.io/tx/45C6kN918aLVzbak8rGvawBRqcSj3ebVemP2setnqeULCSLRfc2K2NskcrBEzMXvWHXkG626RXirUw1gvPpYQp39?cluster=devnet",
+      "cu": 582244,
+      "size": 1118,
+      "err": null,
+      "steps": 3825
+    },
+    "griefD": {
+      "grief": {
+        "sig": "664iEVWCpChvJYs89u8PQCSeWtX5kVFFABb46ggamsg3XymbPqDBAdgYqzJFFeZENn447UokqCyo4RguS7X9cp8S",
+        "link": "https://solscan.io/tx/664iEVWCpChvJYs89u8PQCSeWtX5kVFFABb46ggamsg3XymbPqDBAdgYqzJFFeZENn447UokqCyo4RguS7X9cp8S?cluster=devnet",
+        "cu": 150,
+        "size": 215,
+        "err": null
+      },
+      "openD": {
+        "sig": "4ffgZVxostBDoHQDP6dNFtH4r7o5Ukt5JevP44vz1TNcFbgaMsAaQfGshqzgrSCwMucsxjrJ1gDnvneXRRqfpnus",
+        "link": "https://solscan.io/tx/4ffgZVxostBDoHQDP6dNFtH4r7o5Ukt5JevP44vz1TNcFbgaMsAaQfGshqzgrSCwMucsxjrJ1gDnvneXRRqfpnus?cluster=devnet",
+        "cu": 2154,
+        "size": 287,
+        "err": null
+      },
+      "closeD": {
+        "sig": "2R2Lv1zAhXRRRPXo6ADUuDGwpFG1zvwTcnjuZfPuaxwDCJ58LqjfgGCvykt3LCUvwfnX8EojwVDyiwvuZcz7queS",
+        "link": "https://solscan.io/tx/2R2Lv1zAhXRRRPXo6ADUuDGwpFG1zvwTcnjuZfPuaxwDCJ58LqjfgGCvykt3LCUvwfnX8EojwVDyiwvuZcz7queS?cluster=devnet",
+        "cu": 466729,
+        "size": 1086,
+        "err": null
+      }
+    }
+  },
+  "negatives": {
+    "N1_onchain": {
+      "sig": "3fihYTEpjmM8edC4MvEo3wHpvWezsJ5dw2TEskV1TrfrbrFpKJJiMs3Hd1KQueWUFqx9yjArw7ih34NiVA1f7TDW",
+      "link": "https://solscan.io/tx/3fihYTEpjmM8edC4MvEo3wHpvWezsJ5dw2TEskV1TrfrbrFpKJJiMs3Hd1KQueWUFqx9yjArw7ih34NiVA1f7TDW?cluster=devnet",
+      "err": {
+        "InstructionError": [
+          1,
+          "MissingRequiredSignature"
+        ]
+      }
+    },
+    "N1_otherRecipient": "{\"InstructionError\":[1,\"MissingRequiredSignature\"]}",
+    "N2_advancedSig": "{\"InstructionError\":[1,\"MissingRequiredSignature\"]}",
+    "N3_wrongKey": "{\"InstructionError\":[1,\"MissingRequiredSignature\"]}",
+    "N4_closeAsSplit": "{\"InstructionError\":[1,\"MissingRequiredSignature\"]}",
+    "N5_reopenLive": "{\"InstructionError\":[0,\"AccountAlreadyInitialized\"]}",
+    "N6_replayAfterClose": "{\"InstructionError\":[1,\"IllegalOwner\"]}",
+    "N7_tamperedAmount": "{\"InstructionError\":[1,\"MissingRequiredSignature\"]}",
+    "N8_splitOverBalance_validSig": "{\"InstructionError\":[1,\"InsufficientFunds\"]}",
+    "N9_splitReplayAfterClose": "{\"InstructionError\":[1,\"IllegalOwner\"]}"
+  },
+  "measurements": {
+    "listVaultsAfterOpen": {
+      "count": 1,
+      "totalLamports": 100329600
+    },
+    "closeTxBytes": 1118,
+    "closeTxBytesWithPriceIx": 1130,
+    "splitTxBytes": 1159,
+    "splitTxBytesWithPriceIx": 1171,
+    "closeCalibration": [
+      {
+        "steps": 3825,
+        "cu": 582244
+      },
+      {
+        "steps": 3825,
+        "cu": 582244
+      },
+      {
+        "steps": 3570,
+        "cu": 543739
+      },
+      {
+        "steps": 3315,
+        "cu": 505234
+      },
+      {
+        "steps": 3315,
+        "cu": 505234
+      }
+    ],
+    "splitCU": {
+      "steps": 3570,
+      "cu": 543877
+    },
+    "cuPerStepFit": {
+      "perStep": 151,
+      "base": 4669,
+      "worstCase7140": 1082809
+    },
+    "listVaultsAtEnd": {
+      "count": 0,
+      "totalLamports": 0
+    }
+  },
+  "failures": 0
+}

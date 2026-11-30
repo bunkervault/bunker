@@ -1,0 +1,26 @@
+{
+  "name": "bunker-vault-ts",
+  "version": "1.0.0",
+  "description": "bunker vault client: winternitz one-time keys and solana instruction builders",
+  "main": "src/index.ts",
+  "scripts": {
+    "test:vectors": "tsx test/vectors.test.ts",
+    "test:devnet": "tsx test/devnet.e2e.ts"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "@solana/web3.js": "^1.99.0",
+    "buffer": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

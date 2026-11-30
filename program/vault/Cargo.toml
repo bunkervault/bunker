@@ -1,0 +1,22 @@
+[package]
+name = "bunker-vault"
+description = "bunker: a sol vault behind a Winternitz one-time key. Fork of blueshift-gg/solana-winternitz-vault (MIT) at beb312c7."
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[dependencies]
+pinocchio = "=0.7.0"
+pinocchio-system = "=0.2.1"
+solana-nostd-sha256 = "=0.1.3"
+bunker-wots = { path = "../wots" }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+overflow-checks = true
+strip = true

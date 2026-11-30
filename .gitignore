@@ -1,0 +1,18 @@
+# whitelist: only the open-source parts go in the repo
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/program/
+/program/*
+!/program/vault/
+!/program/wots/
+!/program/vectors/
+!/program/REVIEW.md
+!/vault-ts/
+target/
+node_modules/
+*keypair*.json
+*-wallet*.json
+id.json
+.env*

@@ -1,0 +1,10 @@
+[package]
+name = "bunker-vectors"
+description = "Prints deterministic test vectors from bunker-wots for the ts port"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+bunker-wots = { path = "../wots" }

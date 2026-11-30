@@ -1,0 +1,9 @@
+[package]
+name = "bunker-wots"
+description = "Winternitz one-time signatures with checksum, shared by the bunker vault program and its test vectors"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+solana-nostd-keccak = "=0.1.3"
