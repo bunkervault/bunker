@@ -1,3 +1,4 @@
+use pinocchio::pubkey::Pubkey;
 use bunker_wots::{digits, recover_pubkey_hash, split_message_digest, SIG_LEN};
 use pinocchio::{account_info::AccountInfo, program_error::ProgramError, ProgramResult};
 
@@ -19,22 +20,22 @@ impl<'a> SplitVault<'a> {
         })
     }
 
-    pub fn process(&self, accounts: &[AccountInfo]) -> ProgramResult {
+    pub fn process(&self, program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
         let [vault, split, refund] = accounts else {
             return Err(ProgramError::NotEnoughAccountKeys);
         };
 
         // bunker: see close_vault.rs (replay after close)
-        if vault.owner() != &crate::ID {
+        if vault.owner() != program_id {
             return Err(ProgramError::IllegalOwner);
         }
 
         // bunker: the signed message binds the program, the vault, the amount
         // and both recipients.
         let digest =
-            split_message_digest(&crate::ID, vault.key(), self.amount, split.key(), refund.key());
+            split_message_digest(program_id, vault.key(), self.amount, split.key(), refund.key());
         let hash = recover_pubkey_hash(self.signature, &digits(&digest));
-        crate::check_vault(&hash, &self.bump, vault.key())?;
+        crate::check_vault(&hash, &self.bump, program_id, vault.key())?;
 
         let total = vault.lamports();
         if self.amount > total {

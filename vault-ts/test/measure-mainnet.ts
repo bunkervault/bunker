@@ -1,0 +1,16 @@
+import { readFileSync } from "node:fs";
+import { Connection, Keypair, PublicKey, Transaction, ComputeBudgetProgram } from "@solana/web3.js";
+import * as b from "../src/index.ts";
+const conn = new Connection(process.env.HELIUS_RPC_URL!, "confirmed");
+const home = process.env.HOME!;
+const payer = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(home + "/.config/lastkey-mainnet/deployer.json", "utf8"))));
+const PID = new PublicKey("94qceyjYazUKsXxPqx6nGjLuoW6udgVP8FSNwysfpqRH");
+const key = b.keyFromFile(readFileSync(home + "/.config/lastkey-mainnet/canary-key.json", "utf8"));
+const v = b.vaultAddress(key, PID).address;
+console.log("vault", v.toBase58(), (await b.readVault(conn, v, PID)));
+const s = b.signClose(key, payer.publicKey, PID);
+const ixs = b.closeIx({ signed: s, payer: payer.publicKey, programId: PID });
+ixs[0] = ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 });
+const t = new Transaction().add(...ixs); t.feePayer = payer.publicKey; t.recentBlockhash = (await conn.getLatestBlockhash()).blockhash; t.sign(payer);
+const r = await conn.simulateTransaction(t);
+console.log({ steps: s.steps, err: r.value.err, cu: r.value.unitsConsumed, perStep: ((r.value.unitsConsumed! - 4669) / s.steps).toFixed(1) });

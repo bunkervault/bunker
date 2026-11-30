@@ -1,3 +1,4 @@
+use pinocchio::pubkey::Pubkey;
 use pinocchio::{
     account_info::AccountInfo,
     instruction::{Seed, Signer},
@@ -25,14 +26,14 @@ impl OpenVault {
         })
     }
 
-    pub fn process(&self, accounts: &[AccountInfo]) -> ProgramResult {
+    pub fn process(&self, program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
         let [payer, vault, _system_program] = accounts else {
             return Err(ProgramError::NotEnoughAccountKeys);
         };
 
         // bunker: refuse to "re-open" a live vault (the system program's Assign
         // would otherwise return Ok as a no-op).
-        if vault.owner() == &crate::ID {
+        if vault.owner() == program_id {
             return Err(ProgramError::AccountAlreadyInitialized);
         }
 
@@ -48,7 +49,7 @@ impl OpenVault {
                 to: vault,
                 lamports: rent,
                 space: 0,
-                owner: &crate::ID,
+                owner: program_id,
             }
             .invoke_signed(&signers)
         } else {
@@ -65,7 +66,7 @@ impl OpenVault {
             }
             Assign {
                 account: vault,
-                owner: &crate::ID,
+                owner: program_id,
             }
             .invoke_signed(&signers)
         }

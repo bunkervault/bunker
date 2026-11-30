@@ -1,3 +1,4 @@
+use pinocchio::pubkey::Pubkey;
 use bunker_wots::{close_message_digest, digits, recover_pubkey_hash, SIG_LEN};
 use pinocchio::{account_info::AccountInfo, program_error::ProgramError, ProgramResult};
 
@@ -17,21 +18,21 @@ impl<'a> CloseVault<'a> {
         })
     }
 
-    pub fn process(&self, accounts: &[AccountInfo]) -> ProgramResult {
+    pub fn process(&self, program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
         let [vault, refund] = accounts else {
             return Err(ProgramError::NotEnoughAccountKeys);
         };
 
         // bunker: a closed vault is system-owned with 0 lamports; without this a
         // replayed close would succeed as a no-op.
-        if vault.owner() != &crate::ID {
+        if vault.owner() != program_id {
             return Err(ProgramError::IllegalOwner);
         }
 
         // bunker: the signed message binds the program, the vault and the recipient.
-        let digest = close_message_digest(&crate::ID, vault.key(), refund.key());
+        let digest = close_message_digest(program_id, vault.key(), refund.key());
         let hash = recover_pubkey_hash(self.signature, &digits(&digest));
-        crate::check_vault(&hash, &self.bump, vault.key())?;
+        crate::check_vault(&hash, &self.bump, program_id, vault.key())?;
 
         // Close Vault and refund balance to Refund account
         *refund.try_borrow_mut_lamports()? += vault.lamports();
