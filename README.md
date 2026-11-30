@@ -10,7 +10,7 @@ A Solana vault that holds SOL behind a hash-based one-time key (Winternitz) inst
 
 Forked from [blueshift-gg/solana-winternitz-vault](https://github.com/blueshift-gg/solana-winternitz-vault) (MIT). The upstream signature had no checksum, which lets anyone who sees a signature forge one for another recipient. This fork adds the checksum and binds every signed message to the program, the vault and the recipient.
 
-**Unaudited.** A key signs exactly one withdrawal. Lose the key file and the SOL can't be recovered.
+**One key, one withdrawal.** Each key signs exactly one withdrawal. Your key file is your vault's only key, so keep it safe.
 
 ## Build
 
