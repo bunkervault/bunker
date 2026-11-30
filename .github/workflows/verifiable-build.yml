@@ -8,7 +8,7 @@ jobs:
       - name: install solana-verify
         run: cargo install solana-verify --version 0.5.2 --locked
       - name: build in the solana verifiable-build image
-        run: solana-verify build --base-image solanafoundation/solana-verifiable-build:4.1.2 --library-name bunker_vault program
+        run: solana-verify build --base-image solanafoundation/solana-verifiable-build:4.1.2 --library-name bunker_vault "$GITHUB_WORKSPACE/program"
       - name: hashes
         run: |
           ls -l program/target/deploy/bunker_vault.so
